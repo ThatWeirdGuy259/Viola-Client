@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads - Viola</title>
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7f9;
+  color: #333;
+  padding-top: 80px; /* keeps content below the fixed navbar */
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #4F46E5, #6D28D9);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-bottom: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+.navbar .logo a {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+.navbar nav a {
+  margin-left: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: white;
+  color: #4F46E5;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.navbar nav a:hover { background: #e0e0ff; }
+
+    /* Sections */
+    section { padding:3rem 1rem; max-width:900px; margin:auto; flex:1; text-align:center; }
+    section h2 { color:#4F46E5; font-size:2rem; margin-bottom:1.5rem; }
+    .bubble { 
+      background:white; 
+      padding:2rem; 
+      border-radius:12px; 
+      box-shadow:0 8px 24px rgba(0,0,0,0.08); 
+      margin-bottom:2rem; 
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .bubble:hover { transform:translateY(-5px); box-shadow:0 12px 32px rgba(0,0,0,0.12); }
+
+    /* Download grid */
+    .download-grid {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .download-bubble {
+      flex: 1 1 300px;
+      max-width: 400px;
+      text-align: center;
+    }
+    .download-bubble h3 { margin-top:0.5rem; color:#4F46E5; }
+    .download-bubble button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: #4F46E5;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .download-bubble button:hover { background: #e0e0ff; }
+
+    /* OS logos */
+    .os-logo {
+      display: block;
+      margin: 0 auto 1rem auto;
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    /* Footer (updated gradient) */
+    footer {
+      background: linear-gradient(90deg, #4F46E5, #6D28D9);
+      color: white;
+      text-align: center;
+      padding:2rem 1rem;
+      font-size:0.9rem;
+    }
+    footer a { color:white; margin:0 0.5rem; text-decoration:none; transition:0.3s; }
+    footer a:hover { color:#e0e0ff; }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="navbar">
+      <div class="logo"><a href="index.html">Viola</a></div>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#cta">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <!-- Main description bubble -->
+    <div class="bubble">
+      <h2>Downloads</h2>
+      <p>Take your Minecraft experience to the next level with Viola, a fast, lightweight, and feature-packed client designed for smooth gameplay.</p>
+    </div>
+
+    <!-- Windows & macOS bubbles -->
+    <div class="download-grid">
+      <div class="bubble download-bubble">
+        <img src="images/windows-logo.png" alt="Windows Logo" class="os-logo">
+        <h3>Windows</h3>
+        <p>Download Viola for Windows and enjoy optimized performance and smooth gameplay.</p>
+        <a href="files/violalauncher.exe" download>
+          <button>Download for Windows</button>
+        </a>
+      </div>
+
+      <div class="bubble download-bubble">
+        <img src="images/apple-logo.png" alt="Apple Logo" class="os-logo">
+        <h3>macOS</h3>
+        <p>Get Viola on macOS with seamless setup and enhanced features.</p>
+        <button onclick="alert('Coming Soon!')">Download for macOS</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gradient Footer -->
+  <footer>
+    &copy; 2025 Viola | 
+    <a href="privacy.html">Privacy Policy</a> | 
+    <a href="terms.html">Terms of Service</a> | 
+    <a href="contact.html">Contact</a>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viola - Stay on Track</title>
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7f9;
+  color: #333;
+  padding-top: 80px; /* keeps content below the fixed navbar */
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #4F46E5, #6D28D9);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-bottom: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+.navbar .logo a {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+.navbar nav a {
+  margin-left: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: white;
+  color: #4F46E5;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.navbar nav a:hover { background: #e0e0ff; }
+
+
+    /* Sections */
+    section { padding: 4rem 1rem; max-width: 1000px; margin: auto; text-align: center; position: relative; }
+    h2 { color: #4F46E5; margin-bottom: 2rem; font-size: 2.2rem; }
+
+    /* Features & Pricing */
+    .features { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; }
+    .feature {
+      background: white;
+      flex: 1 1 250px;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature h3 { color: #4F46E5; margin-bottom: 1rem; }
+    .feature:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #4F46E5, #6D28D9);
+      color: white;
+      padding: 5rem 2rem;
+      border-radius: 12px;
+      margin-top: 3rem;
+      overflow: hidden;
+    }
+    .cta h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .cta p { font-size: 1.2rem; margin-bottom: 2rem; }
+    .cta button {
+      padding: 1rem 2.5rem;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: #4F46E5;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .cta button:hover { background: #e0e0ff; }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #4F46E5, #6D28D9);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+    }
+    footer a { color: white; margin: 0 0.5rem; text-decoration: none; transition: 0.3s; }
+    footer a:hover { color: #e0e0ff; }
+
+    /* Particle canvas */
+    canvas { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+
+    @media(max-width:768px){ .features { flex-direction: column; align-items: center; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="navbar">
+      <div class="logo"><a href="index.html">Viola</a></div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#cta">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" style="background: linear-gradient(135deg, #4F46E5, #6D28D9); padding: 5rem 2rem; border-radius: 12px; margin: 3rem auto; text-align: center; max-width: 900px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); overflow: hidden;">
+    <canvas id="particlesAbout"></canvas>
+    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: white;">About Viola</h2>
+    <p style="font-size: 1.2rem; color: #e0e0ff; line-height: 1.6;">
+      Viola is the <strong>first fully AI-coded Minecraft Bedrock client</strong>, designed to give players the ultimate experience.
+      Customize your gameplay with mods, save settings, track errors, and enjoy smooth server compatibility.
+      Our mission is to make Minecraft more fun, smarter, and accessible for everyone.
+    </p>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features">
+    <h2>Features</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Mods</h3>
+        <p>Custom gameplay enhancements, skins, and AI-generated resource packs to personalize your experience.</p>
+      </div>
+      <div class="feature">
+        <h3>Settings</h3>
+        <p>Quickly save and switch client profiles, keeping your preferred controls, graphics, and mods.</p>
+      </div>
+      <div class="feature">
+        <h3>Crash Reports</h3>
+        <p>Track errors and get AI-powered suggestions to fix issues instantly.</p>
+      </div>
+      <div class="feature">
+        <h3>Servers</h3>
+        <p>Seamless server compatibility, fully updated, for popular Minecraft communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Free</h3>
+        <p>Access essential features: mods, settings, and crash reports. Perfect for casual players!</p>
+      </div>
+      <div class="feature">
+        <h3>Premium</h3>
+        <p>$5/month – Unlock advanced mods, AI-assisted settings, server tools, and priority support.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta" id="cta">
+    <canvas id="particlesCTA"></canvas>
+    <h2 style="color: white;">Start Playing Today</h2>
+    <p style="color: #e0e0ff; font-size: 1.2rem;">
+      Download Viola now and enjoy custom mods, settings, and server support instantly!
+    </p>
+    <button onclick="window.location.href='download.html'">Download</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Viola | 
+    <a href="privacy.html">Privacy Policy</a> | 
+    <a href="terms.html">Terms of Service</a> | 
+    <a href="contact.html">Contact</a>
+  </footer>
+
+<script>
+  // Start at top on page reload
+  window.onbeforeunload = function () { window.scrollTo(0, 0); };
+
+  // ============================
+  // Particles Effect (more dynamic)
+  // ============================
+  function initParticles(canvasId, color) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+
+    const particles = [];
+    const num = 100; // more particles
+    for(let i = 0; i < num; i++){
+      particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*3 + 1, // bigger radius
+        dx: (Math.random()-0.5)*1.2, // faster
+        dy: (Math.random()-0.5)*1.2
+      });
+    }
+
+    function animate(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        p.x += p.dx; p.y += p.dy;
+        if(p.x > canvas.width) p.x = 0;
+        if(p.x < 0) p.x = canvas.width;
+        if(p.y > canvas.height) p.y = 0;
+        if(p.y < 0) p.y = canvas.height;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+
+  initParticles('particlesAbout','rgba(255,255,255,0.2)');
+  initParticles('particlesCTA','rgba(255,255,255,0.25)');
+</script>
+
+</body>
+</html>
